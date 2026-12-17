@@ -56,6 +56,11 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 .btn-danger{border-color:oklch(0.55 0.15 30 / .6);color:var(--err);background:transparent}
 .btn-danger:hover{background:oklch(0.55 0.15 30 / .12)}
+.btn-sm{padding:7px 12px;font-size:13px;min-height:36px}
+.panel select{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--ink)}
+.sub-ok{color:var(--ok)}
+.sub-exp{color:var(--err)}
+#clientsStats{font-size:13px;color:var(--muted);margin-top:var(--s3)}
 .actions{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s6)}
 .status{margin-top:var(--s3);font-size:14px;min-height:20px}
 .status.ok{color:var(--ok)}
@@ -142,6 +147,7 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
       <button type="button" class="btn btn-primary" id="newClient" style="margin-left:auto">+ Новый клиент</button>
     </div>
     <div id="clientList" class="client-list"></div>
+    <p id="clientsStats"></p>
     <p class="hint" id="clientsHint">Выбери клиента или создай нового. Изменения сохраняются в этом браузере автоматически. Кнопка «Опубликовать» выкладывает меню на GitHub и даёт ссылку для QR-кода.</p>
   </section>
 
@@ -166,6 +172,22 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
 
         <label for="qrUrl">Ссылка для QR-кода</label>
         <input type="url" id="qrUrl" placeholder="Оставь пустым — подставится после публикации">
+
+        <label for="subPlan">Тариф клиента</label>
+        <select id="subPlan">
+          <option value="">Без тарифа</option>
+          <option value="start">Старт — 990 ₽ (разово)</option>
+          <option value="live">Живое меню — 199 ₽/мес (подписка)</option>
+          <option value="key">Под ключ — 1 990 ₽ (разово)</option>
+          <option value="custom">Другой</option>
+        </select>
+
+        <label for="subUntil">Оплачено до</label>
+        <div class="field-row">
+          <input type="date" id="subUntil" class="grow" aria-label="Оплачено до">
+          <button type="button" class="btn btn-ghost btn-sm" id="subPlus">+1 мес</button>
+        </div>
+        <p class="status" id="subStatus"></p>
 
         <div class="items-label">Блюда</div>
         <div id="items"></div>
@@ -315,24 +337,64 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
   }
 
   /* ---- rendering ---- */
+  const fmtDate = d => d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  function subBadge(c){
+    if (c.subPlan === 'live' && c.subUntil) {
+      const d = new Date(c.subUntil + 'T00:00:00');
+      if (!isNaN(d)) {
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        return d >= today
+          ? { text: '· до ' + fmtDate(d), cls: 'sub-ok' }
+          : { text: '· ⚠ просроч. ' + fmtDate(d), cls: 'sub-exp' };
+      }
+    }
+    return null;
+  }
+  function renderSubStatus(){
+    const c = active();
+    const el = $('#subStatus');
+    if (!c) { el.textContent = ''; return; }
+    if (c.subPlan === 'live' && c.subUntil) {
+      const d = new Date(c.subUntil + 'T00:00:00');
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      if (!isNaN(d)) {
+        if (d >= today) { el.textContent = 'Подписка активна до ' + fmtDate(d) + '.'; el.className = 'status ok'; return; }
+        el.textContent = 'Подписка истекла ' + fmtDate(d) + ' — пора продлить.'; el.className = 'status err'; return;
+      }
+    }
+    el.textContent = ''; el.className = 'status';
+  }
   function renderClients(){
     const box = $('#clientList');
     box.innerHTML = '';
+    const stats = $('#clientsStats');
     if (!data.clients.length) {
       const p = document.createElement('p');
       p.className = 'empty-note';
       p.textContent = 'Пока пусто. Нажми «+ Новый клиент».';
       box.appendChild(p);
+      if (stats) stats.textContent = '';
       return;
     }
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let activeSubs = 0, expiredSubs = 0;
     data.clients.forEach(c => {
+      if (c.subPlan === 'live' && c.subUntil) {
+        const d = new Date(c.subUntil + 'T00:00:00');
+        if (!isNaN(d)) (d >= today ? activeSubs++ : expiredSubs++);
+      }
+      const badge = subBadge(c);
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip' + (c.id === data.activeId ? ' is-active' : '');
-      b.textContent = (c.name.trim() || 'Без названия') + (c.published ? ' ✓' : '');
+      b.innerHTML = esc(c.name.trim() || 'Без названия') + (c.published ? ' ✓' : '') +
+        (badge ? ' <span class="' + badge.cls + '">' + badge.text + '</span>' : '');
       b.addEventListener('click', () => { data.activeId = c.id; save(); renderClients(); renderEditor(); setPubStatus(''); });
       box.appendChild(b);
     });
+    if (stats) stats.textContent = 'Клиентов: ' + data.clients.length +
+      ' · подписка активна: ' + activeSubs +
+      (expiredSubs ? ' · просрочено: ' + expiredSubs : '');
   }
 
   function renderEditor(){
@@ -344,6 +406,9 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
     $('#accent').value = c.accent;
     $('#slugInput').value = c.slug || slugify(c.name);
     $('#qrUrl').value = c.qrUrl || '';
+    $('#subPlan').value = c.subPlan || '';
+    $('#subUntil').value = c.subUntil || '';
+    renderSubStatus();
     const box = $('#items');
     box.innerHTML = '';
     (c.items && c.items.length ? c.items : [{}, {}, {}, {}]).forEach(makeRow);
@@ -486,12 +551,15 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
     c.slug = $('#slugInput').value;
     c.qrUrl = $('#qrUrl').value;
     c.items = readItems(true);
+    c.subPlan = $('#subPlan').value;
+    c.subUntil = $('#subUntil').value;
   }
 
   $('#form').addEventListener('input', e => {
     syncFromForm();
     debounce(() => { save(); renderClients(); renderPreview(); }, 150)();
     if (e.target.id === 'qrUrl') debounce(drawQrPreview, 300)();
+    if (e.target.id === 'subPlan' || e.target.id === 'subUntil') renderSubStatus();
   });
   $('#items').addEventListener('click', e => {
     if (e.target.classList.contains('i-del')) {
@@ -502,7 +570,7 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
   $('#addItem').addEventListener('click', () => { makeRow({}); syncFromForm(); save(); renderPreview(); });
 
   $('#newClient').addEventListener('click', () => {
-    const c = { id: uid(), name: '', tag: '', accent: '#a85a26', slug: '', items: [{}, {}, {}, {}], qrUrl: '', published: null };
+    const c = { id: uid(), name: '', tag: '', accent: '#a85a26', slug: '', items: [{}, {}, {}, {}], qrUrl: '', published: null, subPlan: '', subUntil: '' };
     data.clients.push(c);
     data.activeId = c.id;
     save();
@@ -538,6 +606,14 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
   $('#publishBtn').addEventListener('click', publish);
   $('#ghSave').addEventListener('click', saveGhSettings);
   $('#ghCheck').addEventListener('click', checkToken);
+  $('#subPlus').addEventListener('click', () => {
+    let base = $('#subUntil').value ? new Date($('#subUntil').value + 'T00:00:00') : new Date();
+    if (isNaN(base)) base = new Date();
+    base.setMonth(base.getMonth() + 1);
+    $('#subUntil').value = base.toISOString().slice(0, 10);
+    if (!$('#subPlan').value) $('#subPlan').value = 'live';
+    syncFromForm(); save(); renderClients(); renderSubStatus();
+  });
 
   /* ---- init ---- */
   loadAll();
