@@ -67,8 +67,7 @@ a{color:var(--accent)}
 .hero::after{width:320px;height:320px;left:-100px;bottom:-60px;background:oklch(0.5 0.1 30 / .3);animation:drift 18s ease-in-out infinite alternate-reverse}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,30px) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
-.hero-grid{display:grid;gap:var(--s8);align-items:center}
-@media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.hero-grid{display:block}
 .kicker{display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid oklch(0.78 0.12 65 / .4);background:oklch(0.78 0.12 65 / .08);padding:7px 14px;border-radius:999px;margin-bottom:var(--s6)}
 .hero .lead{margin-top:var(--s6);color:var(--muted);font-size:clamp(17px,1.2vw + 13px,20px)}
 .hero-actions{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s8)}
@@ -76,12 +75,8 @@ a{color:var(--accent)}
 .hero-contacts a{color:var(--muted)}
 .hero-contacts a:hover{color:var(--accent)}
 
-/* phone mockup */
-.phone-wrap{justify-self:center;position:relative}
-.phone-wrap::before{content:"";position:absolute;inset:-30px;border-radius:40px;background:oklch(0.6 0.14 55 / .25);filter:blur(50px);z-index:0}
-.phone{position:relative;z-index:1;width:min(330px,84vw);border:1px solid oklch(0.4 0.03 60 / .8);border-radius:38px;overflow:hidden;background:var(--bg-2);box-shadow:0 32px 64px -24px oklch(0.05 0.02 50 / .8),inset 0 1px 0 oklch(0.9 0.02 80 / .12);padding:8px}
-.phone iframe{display:block;width:100%;height:560px;border:0;border-radius:30px;background:var(--paper,#f7f2e9)}
-.phone-note{margin-top:var(--s4);font-size:14px;color:var(--muted);text-align:center;position:relative;z-index:1}
+/* demo note */
+.phone-note{margin-top:var(--s3);font-size:14px;color:var(--muted)}
 
 /* sections */
 .section{padding-block:var(--s16)}
@@ -175,14 +170,6 @@ body.js .reveal.in{opacity:1;transform:none}
           <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOJVwlxN8dtCz4XsHoXlrqQ5D5IUKd9o0NeiwiQKg7DFBfy88l8">Написать в MAX</a>
         </div>
         <p class="hero-contacts">Или в Telegram: <a href="https://t.me/nonamevendor">@nonamevendor</a></p>
-      </div>
-      <div>
-        <div class="phone-wrap">
-          <div class="phone">
-            <iframe src="prime-demo.html" title="Живое меню кофейни — живой пример" loading="lazy"></iframe>
-          </div>
-        </div>
-        <p class="phone-note">Это живая страница, а не картинка — прокрутите её.</p>
       </div>
     </div>
   </section>
