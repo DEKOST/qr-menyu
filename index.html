@@ -134,6 +134,15 @@ footer{border-top:1px solid var(--line);padding-block:var(--s8);color:var(--mute
 .foot-contacts a{color:var(--muted);text-decoration:none}
 .foot-contacts a:hover{color:var(--accent)}
 
+/* demo switcher */
+.demo{max-width:560px;margin-inline:auto}
+.demo-switch{display:flex;gap:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;width:fit-content;margin:0 auto var(--s6)}
+.seg{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:40px;transition:background .15s ease-out,color .15s ease-out}
+.seg.is-active{background:var(--grad);color:var(--on-accent)}
+.demo-frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-2);box-shadow:0 24px 48px -20px oklch(0.05 0.02 50 / .7)}
+.demo-frame iframe{display:block;width:100%;height:560px;border:0}
+.demo .phone-note{text-align:center;margin-top:var(--s3)}
+
 /* reveal on scroll (JS-gated) */
 body.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .3s ease-out,transform .3s ease-out}
 body.js .reveal.in{opacity:1;transform:none}
@@ -179,9 +188,21 @@ body.js .reveal.in{opacity:1;transform:none}
   </section>
 
   <section class="section" id="primer">
-    <div class="wrap section-head reveal">
-      <h2>Так меню выглядит у гостя</h2>
-      <p>Демо-меню кофейни «Тёплый угол». <a href="prime-demo.html" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a></p>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Так меню выглядит у гостя</h2>
+        <p>Один сервис — любой стиль под заведение. Переключи и посмотри:</p>
+      </div>
+      <div class="demo reveal">
+        <div class="demo-switch" role="group" aria-label="Выбор примера меню">
+          <button type="button" class="seg is-active" aria-pressed="true" data-demo="prime-demo.html">☕ Кофейня</button>
+          <button type="button" class="seg" aria-pressed="false" data-demo="prime-demo-pizza.html">🍕 Пиццерия</button>
+        </div>
+        <div class="demo-frame">
+          <iframe id="demoFrame" src="prime-demo.html" title="Пример живого меню"></iframe>
+        </div>
+        <p class="phone-note"><a id="demoOpen" href="prime-demo.html" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a></p>
+      </div>
     </div>
   </section>
 
@@ -309,6 +330,15 @@ if (!reduce && 'IntersectionObserver' in window) {
 } else {
   reveals.forEach(el => el.classList.add('in'));
 }
+
+const segs = document.querySelectorAll('.seg');
+const demoFrame = document.getElementById('demoFrame');
+const demoOpen = document.getElementById('demoOpen');
+segs.forEach(b => b.addEventListener('click', () => {
+  segs.forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+  demoFrame.src = b.dataset.demo;
+  demoOpen.href = b.dataset.demo;
+}));
 </script>
 </body>
 </html>
