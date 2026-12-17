@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тёплый угол — меню</title>
+<style>
+:root{
+  --paper:#f7f2e9; --paper:oklch(0.965 0.016 85);
+  --ink:#2a1c10;  --ink:oklch(0.26 0.03 60);
+  --muted:#6d5c4a; --muted:oklch(0.5 0.032 70);
+  --accent:#a85a26; --accent:oklch(0.53 0.11 52);
+  --line:oklch(0.85 0.025 80);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.55;font-size:16px}
+.page{max-width:520px;margin-inline:auto;padding:32px 20px 48px}
+header{text-align:center;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.brand{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.01em}
+.tagline{color:var(--muted);font-size:14px;margin-top:6px}
+.updated{display:inline-block;margin-top:12px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+section.menu-group{margin-bottom:30px}
+.menu-group h2{font-family:var(--serif);font-size:20px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:inline-block}
+.item{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.item + .item{border-top:1px dashed var(--line)}
+.item .name{font-weight:600}
+.item .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.item .price{font-weight:700;color:var(--accent);white-space:nowrap}
+.item .desc{flex-basis:100%;font-size:13px;color:var(--muted);margin-top:2px}
+.item-wrap{display:block}
+.item-wrap .row{display:flex;align-items:baseline;gap:8px}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">Тёплый угол</div>
+    <div class="tagline">Спешелти-кофе и домашняя выпечка</div>
+    <span class="updated">Меню от 15 декабря 2026 · цены в рублях</span>
+  </header>
+
+  <section class="menu-group">
+    <h2>Кофе</h2>
+    <div class="item-wrap"><div class="row"><span class="name">Эспрессо</span><span class="dots"></span><span class="price">150 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Капучино</span><span class="dots"></span><span class="price">250 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Флэт уайт</span><span class="dots"></span><span class="price">290 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Раф на альт-молоке</span><span class="dots"></span><span class="price">320 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Колд брю</span><span class="dots"></span><span class="price">260 ₽</span></div><div class="desc">Ферментация 18 часов, подаётся со льдом</div></div>
+  </section>
+
+  <section class="menu-group">
+    <h2>Чай и лимонады</h2>
+    <div class="item-wrap"><div class="row"><span class="name">Чайник травяного чая</span><span class="dots"></span><span class="price">280 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Какао с маршмеллоу</span><span class="dots"></span><span class="price">290 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Лимонад грейпфрут — розмарин</span><span class="dots"></span><span class="price">310 ₽</span></div></div>
+  </section>
+
+  <section class="menu-group">
+    <h2>Завтраки</h2>
+    <div class="item-wrap"><div class="row"><span class="name">Сырники со сгущёнкой</span><span class="dots"></span><span class="price">390 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Тост с авокадо и яйцом</span><span class="dots"></span><span class="price">420 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Овсянка с грушей и мёдом</span><span class="dots"></span><span class="price">290 ₽</span></div></div>
+  </section>
+
+  <section class="menu-group">
+    <h2>Десерты</h2>
+    <div class="item-wrap"><div class="row"><span class="name">Торт «Медовик»</span><span class="dots"></span><span class="price">350 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Шоколадный брауни</span><span class="dots"></span><span class="price">260 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Канафе с фисташками</span><span class="dots"></span><span class="price">330 ₽</span></div></div>
+  </section>
+
+  <p class="note">Что-то закончилось? Скажите бариста — меню обновится автоматически.</p>
+
+  <footer>
+    Демо-меню, сделано сервисом <a href="index.html">«Живое меню»</a>
+  </footer>
+</div>
+</body>
+</html>
