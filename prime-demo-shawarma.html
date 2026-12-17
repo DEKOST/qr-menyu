@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шаурма №1 — меню</title>
+<style>
+:root{
+  --bg:#fbf3e6; --bg:oklch(0.96 0.03 85);
+  --ink:#2b1a10; --ink:oklch(0.26 0.03 60);
+  --muted:#6f5a48;--muted:oklch(0.5 0.03 70);
+  --accent:#c2452d;--accent:oklch(0.55 0.16 35);
+  --line:oklch(0.86 0.03 80);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+.page{max-width:520px;margin-inline:auto;padding:32px 20px 48px}
+header{text-align:center;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.brand{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.01em}
+.tagline{color:var(--muted);font-size:14px;margin-top:6px}
+.banner{display:block;margin:18px auto 6px;color:var(--accent)}
+.updated{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+section.menu-group{margin-bottom:30px}
+.menu-group h2{font-family:var(--serif);font-size:20px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:inline-flex;align-items:center;gap:8px}
+.ico{width:20px;height:20px;color:var(--accent);flex:none}
+.item-wrap{display:block;padding:9px 0}
+.item-wrap + .item-wrap{border-top:1px dashed var(--line)}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font-weight:600}
+.dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.price{font-weight:700;color:var(--accent);white-space:nowrap}
+.desc{font-size:13px;color:var(--muted);margin-top:2px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.contacts{margin-top:40px;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.contacts h2{font-family:var(--serif);font-size:18px;margin-bottom:10px;color:var(--accent)}
+.contacts p{margin:5px 0;font-size:14px}
+.contacts a{color:var(--accent);font-weight:600;text-decoration:none}
+.contacts a:hover{text-decoration:underline}
+.contacts .c-note{color:var(--muted);font-size:13px}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">Шаурма №1</div>
+    <div class="tagline">На гриле · фирменные соусы · с собой и доставка</div>
+    <svg class="banner" viewBox="0 0 200 88" width="190" height="84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M92 8c-3 5 3 8 0 13M108 8c-3 5 3 8 0 13"/>
+      <path d="M100 26l26 56q-26 12-52 0z"/>
+      <path d="M86 52h28M90 66h20"/>
+    </svg>
+    <span class="updated">Меню от 17 декабря 2026 · цены в рублях</span>
+  </header>
+
+  <section class="menu-group">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 15.5q-7.5 4.5-15 0z"/><path d="M8.5 12.5h7M9.5 16h5"/></svg>Шаурма</h2>
+    <div class="item-wrap"><div class="row"><span class="name">Классическая с курицей</span><span class="dots"></span><span class="price">250 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">С говядиной</span><span class="dots"></span><span class="price">320 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Двойная мясная</span><span class="dots"></span><span class="price">380 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Овощная с грибами и сыром</span><span class="dots"></span><span class="price">230 ₽</span></div></div>
+  </section>
+
+  <section class="menu-group">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12l-1.5 9h-9z"/><path d="M9 11V6.5M12 11V4.5M15 11V7"/></svg>Закуски и напитки</h2>
+    <div class="item-wrap"><div class="row"><span class="name">Картофель фри</span><span class="dots"></span><span class="price">120 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Кола, 0.5</span><span class="dots"></span><span class="price">100 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Домашний морс</span><span class="dots"></span><span class="price">130 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Фирменный соус</span><span class="dots"></span><span class="price">50 ₽</span></div><div class="desc">Чесночный, острый или сырный</div></div>
+  </section>
+
+  <p class="note">Острый или не острый? Скажем как нужно — напишите в заказ.</p>
+
+  <section class="contacts">
+    <h2>Заказ</h2>
+    <p><a href="tel:+79001234567">+7 (900) 123-45-67</a> · <a href="https://t.me/shaurma_no1">@shaurma_no1</a></p>
+    <p class="c-note">Ежедневно 10:00–4:00 · с собой и доставка по городу</p>
+  </section>
+
+  <footer>
+    Демо-меню, сделано сервисом <a href="index.html">«Живое меню»</a>
+  </footer>
+</div>
+</body>
+</html>

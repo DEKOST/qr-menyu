@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лепесток — цветочная лавка</title>
+<style>
+:root{
+  --bg:#fdf5f3; --bg:oklch(0.97 0.015 30);
+  --ink:#33202a; --ink:oklch(0.28 0.03 350);
+  --muted:#7a5f68;--muted:oklch(0.52 0.03 350);
+  --accent:#b1486e;--accent:oklch(0.55 0.13 355);
+  --line:oklch(0.88 0.02 30);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+.page{max-width:520px;margin-inline:auto;padding:32px 20px 48px}
+header{text-align:center;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.brand{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.01em}
+.tagline{color:var(--muted);font-size:14px;margin-top:6px}
+.banner{display:block;margin:18px auto 6px;color:var(--accent)}
+.updated{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+section.menu-group{margin-bottom:30px}
+.menu-group h2{font-family:var(--serif);font-size:20px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:inline-flex;align-items:center;gap:8px}
+.ico{width:20px;height:20px;color:var(--accent);flex:none}
+.item-wrap{display:block;padding:9px 0}
+.item-wrap + .item-wrap{border-top:1px dashed var(--line)}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font-weight:600}
+.dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.price{font-weight:700;color:var(--accent);white-space:nowrap}
+.desc{font-size:13px;color:var(--muted);margin-top:2px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.contacts{margin-top:40px;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.contacts h2{font-family:var(--serif);font-size:18px;margin-bottom:10px;color:var(--accent)}
+.contacts p{margin:5px 0;font-size:14px}
+.contacts a{color:var(--accent);font-weight:600;text-decoration:none}
+.contacts a:hover{text-decoration:underline}
+.contacts .c-note{color:var(--muted);font-size:13px}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">Лепесток</div>
+    <div class="tagline">Свежие цветы · букеты на заказ · доставка в день заказа</div>
+    <svg class="banner" viewBox="0 0 200 88" width="190" height="84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M100 84V44"/>
+      <path d="M100 64q-16-4-22-18M100 72q16-4 22-16"/>
+      <circle cx="100" cy="30" r="9"/>
+      <circle cx="100" cy="13" r="7"/>
+      <circle cx="85" cy="22" r="7"/>
+      <circle cx="115" cy="22" r="7"/>
+      <circle cx="87" cy="39" r="7"/>
+      <circle cx="113" cy="39" r="7"/>
+    </svg>
+    <span class="updated">Меню от 17 декабря 2026 · цены в рублях</span>
+  </header>
+
+  <section class="menu-group">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><circle cx="12" cy="4.5" r="3"/><path d="M9 10l2 10h2l2-10"/></svg>Букеты</h2>
+    <div class="item-wrap"><div class="row"><span class="name">«Нежность»</span><span class="dots"></span><span class="price">2500 ₽</span></div><div class="desc">Розы, статица, зелень</div></div>
+    <div class="item-wrap"><div class="row"><span class="name">«Классика»</span><span class="dots"></span><span class="price">3900 ₽</span></div><div class="desc">25 красных роз</div></div>
+    <div class="item-wrap"><div class="row"><span class="name">«Полевые цветы»</span><span class="dots"></span><span class="price">1600 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Композиция в шляпной коробке</span><span class="dots"></span><span class="price">3200 ₽</span></div></div>
+  </section>
+
+  <section class="menu-group">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M10.8 7.5a1.2 1.2 0 1 0 2.4 0"/><path d="M12 11.5V21M12 15q-4-.5-5.5-3.5M12 17.5q4-.5 5.5-3.5"/></svg>Цветы поштучно</h2>
+    <div class="item-wrap"><div class="row"><span class="name">Роза, одна стебель</span><span class="dots"></span><span class="price">250 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Пион</span><span class="dots"></span><span class="price">350 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Орхидея в кашпо</span><span class="dots"></span><span class="price">1200 ₽</span></div></div>
+  </section>
+
+  <p class="note">Соберём букет под повод и бюджет — расскажите о случае, предложим варианты.</p>
+
+  <section class="contacts">
+    <h2>Заказ и доставка</h2>
+    <p><a href="tel:+79001234567">+7 (900) 123-45-67</a> · <a href="https://t.me/lepestok_flowers">@lepestok_flowers</a></p>
+    <p class="c-note">Доставка в день заказа · ежедневно 9:00–21:00</p>
+  </section>
+
+  <footer>
+    Демо-меню, сделано сервисом <a href="index.html">«Живое меню»</a>
+  </footer>
+</div>
+</body>
+</html>
