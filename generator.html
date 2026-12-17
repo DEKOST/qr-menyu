@@ -3,148 +3,245 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Генератор QR-меню — Живое меню</title>
+<title>Админ-панель — Живое меню</title>
 <style>
 :root{
-  --paper:#f7f2e9; --paper:oklch(0.965 0.016 85);
-  --card:#fffdf8; --card:oklch(0.99 0.008 85);
-  --ink:#2a1c10;  --ink:oklch(0.26 0.03 60);
-  --muted:#6d5c4a; --muted:oklch(0.5 0.032 70);
-  --accent:#a85a26; --accent:oklch(0.53 0.11 52);
-  --accent-dark:#8a4a1f;
-  --on-accent:#fff7ee;
-  --line:oklch(0.87 0.022 80);
+  color-scheme:dark;
+  --bg:#171110;      --bg:oklch(0.17 0.02 50);
+  --bg-2:#1e1613;    --bg-2:oklch(0.22 0.022 50);
+  --card:#241a15;    --card:oklch(0.26 0.025 50);
+  --ink:#f4ead9;     --ink:oklch(0.94 0.02 80);
+  --muted:#b3a493;   --muted:oklch(0.72 0.025 70);
+  --accent:#e8a15f;  --accent:oklch(0.78 0.12 65);
+  --accent-2:#ff8a5c;--accent-2:oklch(0.72 0.15 45);
+  --on-accent:#221507;
+  --line:oklch(0.32 0.02 50);
+  --ok:#7fc97f; --err:#e88a7a;
   --serif:Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;
   --radius:14px;
+  --grad:linear-gradient(100deg,var(--accent),var(--accent-2));
 }
 *{box-sizing:border-box;margin:0}
-body{font-family:var(--sans);font-size:16px;line-height:1.55;background:var(--paper);color:var(--ink)}
+body{font-family:var(--sans);font-size:16px;line-height:1.55;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1100px;margin-inline:auto;padding:0 var(--s4)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
 
-.site-head{background:var(--ink);color:var(--paper);padding:var(--s3) 0}
-.site-head .wrap{display:flex;align-items:center;gap:var(--s4)}
-.site-head a{color:var(--paper);text-decoration:none;font-size:14px}
-.site-head .logo{font-family:var(--serif);font-weight:700;font-size:18px;margin-right:auto}
+.site-head{position:sticky;top:0;z-index:10;background:oklch(0.17 0.02 50 / .85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-inner{display:flex;align-items:center;gap:var(--s4);padding-block:var(--s3);flex-wrap:wrap}
+.logo{font-family:var(--serif);font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);margin-right:var(--s2)}
+.head-title{font-size:14px;color:var(--muted)}
+.head-inner>a:last-child{margin-left:auto;color:var(--muted);text-decoration:none;font-size:14px}
+.head-inner>a:last-child:hover{color:var(--accent)}
 
-main{padding-block:var(--s6)}
-.layout{display:grid;gap:var(--s4)}
-@media (min-width:960px){.layout{grid-template-columns:1fr 1fr;align-items:start}}
+main{padding-block:var(--s6);display:grid;gap:var(--s4)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s6)}
-.panel h1{font-family:var(--serif);font-size:26px;margin-bottom:var(--s2)}
-.panel h2{font-family:var(--serif);font-size:20px;margin-bottom:var(--s4)}
+.panel h2{font-family:var(--serif);font-size:22px;margin-bottom:var(--s2)}
 .sub{color:var(--muted);font-size:14px;margin-bottom:var(--s4)}
+.hint{font-size:13px;color:var(--muted);margin-top:var(--s3)}
 
 label{display:block;font-size:14px;font-weight:600;margin:var(--s4) 0 var(--s1)}
-input[type=text],input[type=url]{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+input[type=text],input[type=url],input[type=password]{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--ink)}
+input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);cursor:pointer}
+.gh-grid{display:grid;gap:var(--s3)}
+@media (min-width:760px){.gh-grid{grid-template-columns:2fr 1fr 1fr}}
 .field-row{display:flex;gap:var(--s3);align-items:center}
-.field-row .grow{flex:1}
+.grow{flex:1}
 
+.btn{display:inline-flex;align-items:center;gap:var(--s2);padding:11px 18px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;border:1px solid transparent;min-height:44px;transition:transform .15s ease-out,box-shadow .15s ease-out,background .15s ease-out,border-color .15s ease-out}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--grad);color:var(--on-accent);box-shadow:0 8px 24px -8px oklch(0.78 0.12 65 / .5)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{border-color:oklch(0.55 0.15 30 / .6);color:var(--err);background:transparent}
+.btn-danger:hover{background:oklch(0.55 0.15 30 / .12)}
+.actions{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s6)}
+.status{margin-top:var(--s3);font-size:14px;min-height:20px}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err)}
+.status a{color:var(--accent)}
+
+/* clients */
+.clients-head{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s3)}
+.client-list{display:flex;gap:var(--s2);flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px;transition:border-color .15s ease-out,background .15s ease-out}
+.chip:hover{border-color:var(--accent)}
+.chip.is-active{background:var(--grad);color:var(--on-accent);border-color:transparent}
+.empty-note{color:var(--muted);font-size:14px}
+
+/* editor */
+.editor-grid{display:grid;gap:var(--s6)}
+@media (min-width:960px){.editor-grid{grid-template-columns:1fr 1fr;align-items:start}}
 .items-label{margin-top:var(--s6);font-weight:700;font-size:15px}
 .item-row{display:grid;grid-template-columns:1fr 90px 36px;gap:var(--s2);margin-top:var(--s2)}
 .item-row .i-desc{grid-column:1/3}
-.item-row input{padding:9px 10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:#fff}
-.i-del{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:18px;color:var(--muted);cursor:pointer;line-height:1}
-.i-del:hover{color:var(--accent-dark);border-color:var(--accent-dark)}
+.item-row input{padding:9px 10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);color:var(--ink)}
+.i-del{border:1px solid var(--line);background:var(--bg-2);border-radius:8px;font-size:18px;color:var(--muted);cursor:pointer;line-height:1}
+.i-del:hover{color:var(--err);border-color:var(--err)}
 .btn-add{margin-top:var(--s3);background:none;border:1px dashed var(--line);border-radius:10px;padding:9px 14px;font:inherit;color:var(--muted);cursor:pointer;width:100%}
-.btn-add:hover{color:var(--accent-dark);border-color:var(--accent-dark)}
-
-.actions{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s6)}
-.btn{display:inline-block;padding:12px 20px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;border:2px solid transparent;text-decoration:none;transition:background .15s ease-out,transform .15s ease-out}
-.btn:hover{transform:translateY(-1px)}
-.btn-accent{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent)}
-.btn-accent:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
-.btn-ghost{background:none;border-color:var(--ink);color:var(--ink)}
-.hint{font-size:13px;color:var(--muted);margin-top:var(--s4)}
+.btn-add:hover{color:var(--accent);border-color:var(--accent)}
 
 /* preview */
-.menu-frame{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:var(--s6);max-height:520px;overflow:auto}
-.pv-head{text-align:center;padding-bottom:var(--s4);border-bottom:1px solid var(--line);margin-bottom:var(--s4)}
+.menu-frame{border:1px solid var(--line);border-radius:var(--radius);background:#f7f2e9;color:#2a1c10;padding:var(--s6);max-height:520px;overflow:auto}
+.pv-head{text-align:center;padding-bottom:var(--s4);border-bottom:1px solid oklch(0.85 0.025 80);margin-bottom:var(--s4)}
 .pv-name{font-family:var(--serif);font-size:24px;font-weight:700}
-.pv-tag{font-size:13px;color:var(--muted);margin-top:4px}
+.pv-tag{font-size:13px;color:#6d5c4a;margin-top:4px}
 .m-item{padding:8px 0}
-.m-item + .m-item{border-top:1px dashed var(--line)}
+.m-item + .m-item{border-top:1px dashed oklch(0.85 0.025 80)}
 .m-row{display:flex;align-items:baseline;gap:8px}
 .m-name{font-weight:600}
-.m-dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.m-dots{flex:1;border-bottom:2px dotted oklch(0.85 0.025 80);transform:translateY(-4px)}
 .m-price{font-weight:700;color:var(--accent);white-space:nowrap}
-.m-desc{font-size:13px;color:var(--muted);margin-top:2px}
-.empty{color:var(--muted);font-size:14px;text-align:center;padding:var(--s4) 0}
-
-.qr-box{margin-top:var(--s4);display:flex;gap:var(--s4);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
-#qrCanvas{border-radius:8px;image-rendering:pixelated}
+.m-desc{font-size:13px;color:#6d5c4a;margin-top:2px}
+.empty{color:#6d5c4a;font-size:14px;text-align:center;padding:var(--s4) 0}
+.qr-box{margin-top:var(--s4);display:flex;gap:var(--s4);align-items:center;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+#qrCanvas{border-radius:8px;image-rendering:pixelated;background:#fff}
 .qr-box p{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
 
 <header class="site-head">
-  <div class="wrap">
+  <div class="wrap head-inner">
     <a class="logo" href="index.html">☕ Живое меню</a>
-    <a href="index.html">← Вернуться на сайт сервиса</a>
+    <span class="head-title">Админ-панель</span>
+    <a href="index.html">← На сайт сервиса</a>
   </div>
 </header>
 
-<main class="wrap layout">
-  <form id="form" class="panel" autocomplete="off">
-    <h1>Соберите меню</h1>
-    <p class="sub">Заполните поля — справа появится живое меню. Данные сохраняются в браузере, можно вернуться позже и доделать.</p>
+<main class="wrap">
 
-    <label for="cafeName">Название заведения</label>
-    <input type="text" id="cafeName" placeholder="Например: Тёплый угол">
-
-    <label for="cafeTag">Описание / слоган</label>
-    <input type="text" id="cafeTag" placeholder="Например: Спешелти-кофе и домашняя выпечка">
-
-    <label for="accent">Акцентный цвет</label>
-    <div class="field-row">
-      <input type="color" id="accent" value="#a85a26" aria-label="Акцентный цвет меню">
-      <span class="hint" style="margin:0">Цвета цен и разделов меню</span>
-    </div>
-
-    <label for="qrUrl">Ссылка для QR-кода</label>
-    <input type="url" id="qrUrl" placeholder="https://… — куда ведёт QR-код">
-    <p class="hint">QR-код ведёт на ссылку. Когда меню будет размещено в интернете, вставьте сюда эту ссылку.</p>
-
-    <div class="items-label">Блюда</div>
-    <div id="items"></div>
-    <button type="button" class="btn-add" id="addItem">+ Добавить блюдо</button>
-
-    <div class="actions">
-      <button type="button" class="btn btn-accent" id="dlHtml">Скачать меню (HTML)</button>
-      <button type="button" class="btn btn-ghost" id="dlQr">Скачать QR (PNG)</button>
-    </div>
-  </form>
-
-  <aside class="panel">
-    <h2>Предпросмотр</h2>
-    <div class="menu-frame" id="menuFrame">
-      <div class="pv-head">
-        <div class="pv-name" id="pvName">Название заведения</div>
-        <div class="pv-tag" id="pvTag"></div>
+  <section class="panel">
+    <h2>Подключение к GitHub</h2>
+    <p class="sub">Токен хранится только в этом браузере. Нужен classic-токен с правом записи (scopes: <b>repo</b> или <b>public_repo</b>). Все клиентские меню публикуются в один репозиторий.</p>
+    <div class="gh-grid">
+      <div>
+        <label for="ghToken">Токен</label>
+        <input type="password" id="ghToken" placeholder="ghp_..." autocomplete="off">
       </div>
-      <div id="menuList"></div>
+      <div>
+        <label for="ghOwner">Аккаунт</label>
+        <input type="text" id="ghOwner" value="DEKOST">
+      </div>
+      <div>
+        <label for="ghRepo">Репозиторий</label>
+        <input type="text" id="ghRepo" value="menus">
+      </div>
     </div>
-    <div class="qr-box">
-      <canvas id="qrCanvas" width="0" height="0" style="display:none" aria-label="QR-код"></canvas>
-      <p id="qrHint">Вставьте ссылку — появится QR-код.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="ghSave">Сохранить настройки</button>
+      <button type="button" class="btn btn-ghost" id="ghCheck">Проверить токен</button>
     </div>
-  </aside>
+    <p class="status" id="ghStatus"></p>
+  </section>
+
+  <section class="panel">
+    <div class="clients-head">
+      <h2 style="margin:0">Клиенты</h2>
+      <button type="button" class="btn btn-primary" id="newClient" style="margin-left:auto">+ Новый клиент</button>
+    </div>
+    <div id="clientList" class="client-list"></div>
+    <p class="hint" id="clientsHint">Выбери клиента или создай нового. Изменения сохраняются в этом браузере автоматически. Кнопка «Опубликовать» выкладывает меню на GitHub и даёт ссылку для QR-кода.</p>
+  </section>
+
+  <section class="panel" id="editorPanel" hidden>
+    <h2>Редактор меню</h2>
+    <div class="editor-grid">
+      <form id="form" autocomplete="off">
+        <label for="cafeName">Название заведения</label>
+        <input type="text" id="cafeName" placeholder="Например: Тёплый угол">
+
+        <label for="cafeTag">Описание / слоган</label>
+        <input type="text" id="cafeTag" placeholder="Например: Спешелти-кофе и домашняя выпечка">
+
+        <label for="accent">Акцентный цвет меню</label>
+        <div class="field-row">
+          <input type="color" id="accent" value="#a85a26" aria-label="Акцентный цвет">
+          <span class="hint" style="margin:0">Цены и заголовки разделов</span>
+        </div>
+
+        <label for="slugInput">Адрес на GitHub (латиница)</label>
+        <input type="text" id="slugInput" placeholder="например: teplyi-ugol">
+
+        <label for="qrUrl">Ссылка для QR-кода</label>
+        <input type="url" id="qrUrl" placeholder="Оставь пустым — подставится после публикации">
+
+        <div class="items-label">Блюда</div>
+        <div id="items"></div>
+        <button type="button" class="btn-add" id="addItem">+ Добавить блюдо</button>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="publishBtn">Опубликовать на GitHub</button>
+          <button type="button" class="btn btn-ghost" id="dlHtml">Скачать HTML</button>
+          <button type="button" class="btn btn-ghost" id="dlQr">Скачать QR (PNG)</button>
+          <button type="button" class="btn btn-danger" id="delClient">Удалить клиента</button>
+        </div>
+        <p class="status" id="pubStatus"></p>
+      </form>
+
+      <aside>
+        <div class="menu-frame" id="menuFrame">
+          <div class="pv-head">
+            <div class="pv-name" id="pvName">Название заведения</div>
+            <div class="pv-tag" id="pvTag"></div>
+          </div>
+          <div id="menuList"></div>
+        </div>
+        <div class="qr-box">
+          <canvas id="qrCanvas" width="0" height="0" style="display:none" aria-label="QR-код"></canvas>
+          <p id="qrHint">Опубликуй меню — ссылка подставится сюда автоматически.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
 </main>
 
 <script src="vendor/qrcode.js"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
-  const itemsBox = $('#items');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const KEY = 'zhivoe-menyu-v1';
+  const LS_DATA = 'zhivoe-admin-v2', LS_GH = 'zhivoe-admin-gh-v1', LS_OLD = 'zhivoe-menyu-v1';
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
-  function makeRow(data){
-    data = data || {};
+  let data = { clients: [], activeId: null };
+  let gh = { token: '', owner: 'DEKOST', repo: 'menus' };
+
+  function loadAll(){
+    try { const d = JSON.parse(localStorage.getItem(LS_DATA)); if (d && Array.isArray(d.clients)) data = d; } catch (e) {}
+    try { const g = JSON.parse(localStorage.getItem(LS_GH)); if (g) gh = Object.assign(gh, g); } catch (e) {}
+    if (!data.clients.length) {
+      try {
+        const old = JSON.parse(localStorage.getItem(LS_OLD));
+        if (old) {
+          data.clients = [{
+            id: uid(), name: old.name || '', tag: old.tag || '',
+            accent: old.accent || '#a85a26', slug: '',
+            items: (old.items || []).map(i => ({ n: i.n || '', p: i.p || '', d: i.d || '' })),
+            qrUrl: old.qrUrl || '', published: null
+          }];
+        }
+      } catch (e) {}
+    }
+  }
+  const save = () => { try { localStorage.setItem(LS_DATA, JSON.stringify(data)); } catch (e) {} };
+  const saveGh = () => { try { localStorage.setItem(LS_GH, JSON.stringify(gh)); } catch (e) {} };
+  const active = () => data.clients.find(c => c.id === data.activeId) || null;
+
+  /* ---- slug ---- */
+  const TR = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
+  function slugify(s){
+    return String(s).toLowerCase().split('').map(ch => {
+      if (TR[ch] !== undefined) return TR[ch];
+      return /[a-z0-9-]/.test(ch) ? ch : '-';
+    }).join('').replace(/-+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  /* ---- items ---- */
+  function makeRow(it){
+    it = it || {};
     const row = document.createElement('div');
     row.className = 'item-row';
     row.innerHTML =
@@ -152,21 +249,15 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
       '<input class="i-price" type="text" inputmode="numeric" placeholder="Цена, ₽" aria-label="Цена">' +
       '<button type="button" class="i-del" aria-label="Удалить блюдо">×</button>' +
       '<input class="i-desc" type="text" placeholder="Описание (необязательно)" aria-label="Описание блюда">';
-    row.querySelector('.i-name').value = data.n || '';
-    row.querySelector('.i-price').value = data.p || '';
-    row.querySelector('.i-desc').value = data.d || '';
-    itemsBox.appendChild(row);
+    row.querySelector('.i-name').value = it.n || '';
+    row.querySelector('.i-price').value = it.p || '';
+    row.querySelector('.i-desc').value = it.d || '';
+    $('#items').appendChild(row);
   }
-
   function readItems(raw){
-    const rows = itemsBox.querySelectorAll('.item-row');
     const out = [];
-    rows.forEach(r => {
-      const it = {
-        n: r.querySelector('.i-name').value.trim(),
-        p: r.querySelector('.i-price').value.trim(),
-        d: r.querySelector('.i-desc').value.trim()
-      };
+    $('#items').querySelectorAll('.item-row').forEach(r => {
+      const it = { n: r.querySelector('.i-name').value.trim(), p: r.querySelector('.i-price').value.trim(), d: r.querySelector('.i-desc').value.trim() };
       if (raw || it.n || it.p) out.push(it);
     });
     return out;
@@ -183,66 +274,11 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
     ).join('');
   }
 
-  function render(){
-    $('#pvName').textContent = $('#cafeName').value.trim() || 'Название заведения';
-    $('#pvTag').textContent = $('#cafeTag').value.trim();
-    $('#menuList').innerHTML = buildMenuHtml(readItems(false));
-  }
-
-  function renderQrPreview(){
-    $('#menuFrame').style.setProperty('--accent', $('#accent').value);
-  }
-
-  /* ---- QR ---- */
-  const qrCanvas = $('#qrCanvas'), qrHint = $('#qrHint');
-  function drawQr(){
-    const url = $('#qrUrl').value.trim();
-    if (!url){
-      qrCanvas.style.display = 'none';
-      qrHint.textContent = 'Вставьте ссылку — появится QR-код.';
-      return null;
-    }
-    try {
-      const qr = qrcode(0, 'M');
-      qr.addData(url);
-      qr.make();
-      const n = qr.getModuleCount(), scale = 6, quiet = 4, px = (n + quiet * 2) * scale;
-      qrCanvas.width = qrCanvas.height = px;
-      const ctx = qrCanvas.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, px, px);
-      ctx.fillStyle = '#2a1c10';
-      for (let r = 0; r < n; r++)
-        for (let c = 0; c < n; c++)
-          if (qr.isDark(r, c)) ctx.fillRect((quiet + c) * scale, (quiet + r) * scale, scale, scale);
-      qrCanvas.style.display = 'block';
-      qrHint.textContent = 'QR готов. Скачайте PNG и размещайте на столах или у входа.';
-      return qrCanvas;
-    } catch (e) {
-      qrCanvas.style.display = 'none';
-      qrHint.textContent = 'Ссылка выглядит неполной — проверьте её.';
-      return null;
-    }
-  }
-
-  /* ---- download ---- */
-  function download(filename, blob){
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
-
-  function exportHtml(){
-    const name = $('#cafeName').value.trim() || 'Меню';
-    const tag = $('#cafeTag').value.trim();
-    const accent = $('#accent').value;
+  function buildExportHtml(c){
     const list = readItems(false);
+    const name = c.name.trim() || 'Меню';
     const date = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-    const doc = '<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n' +
+    return '<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
       '<title>' + esc(name) + ' — меню</title>\n<style>\n' +
       '*{box-sizing:border-box;margin:0}\n' +
@@ -256,69 +292,261 @@ input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--line
       '.m-row{display:flex;align-items:baseline;gap:8px}\n' +
       '.m-name{font-weight:600}\n' +
       '.m-dots{flex:1;border-bottom:2px dotted oklch(0.85 0.025 80);transform:translateY(-4px)}\n' +
-      '.m-price{font-weight:700;color:' + accent + ';white-space:nowrap}\n' +
+      '.m-price{font-weight:700;color:' + c.accent + ';white-space:nowrap}\n' +
       '.m-desc{font-size:13px;color:#6d5c4a;margin-top:2px}\n' +
       '.empty{color:#6d5c4a;text-align:center;padding:16px 0}\n' +
+      'footer{margin-top:32px;text-align:center;font-size:12px}\n' +
+      'footer a{color:#6d5c4a;text-decoration:none}\n' +
       '</style>\n</head>\n<body>\n<div class="page">\n<header>\n' +
       '<div class="brand">' + esc(name) + '</div>\n' +
-      (tag ? '<div class="tagline">' + esc(tag) + '</div>\n' : '') +
+      (c.tag.trim() ? '<div class="tagline">' + esc(c.tag.trim()) + '</div>\n' : '') +
       '<span class="updated">Меню от ' + date + '</span>\n' +
-      '</header>\n' + buildMenuHtml(list) + '\n</div>\n</body>\n</html>';
-    download('menu.html', new Blob([doc], { type: 'text/html;charset=utf-8' }));
+      '</header>\n' + buildMenuHtml(list) + '\n' +
+      '<footer><a href="https://dekost.github.io/qr-menyu/">Живое меню</a></footer>\n' +
+      '</div>\n</body>\n</html>';
   }
 
-  function exportQr(){
-    const c = drawQr();
-    if (!c){ return; }
-    c.toBlob(b => { if (b) download('qr.png', b); }, 'image/png');
+  function b64utf8(s){
+    const bytes = new TextEncoder().encode(s);
+    let bin = '';
+    const CH = 0x8000;
+    for (let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(bin);
   }
 
-  /* ---- persistence ---- */
-  function save(){
+  /* ---- rendering ---- */
+  function renderClients(){
+    const box = $('#clientList');
+    box.innerHTML = '';
+    if (!data.clients.length) {
+      const p = document.createElement('p');
+      p.className = 'empty-note';
+      p.textContent = 'Пока пусто. Нажми «+ Новый клиент».';
+      box.appendChild(p);
+      return;
+    }
+    data.clients.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (c.id === data.activeId ? ' is-active' : '');
+      b.textContent = (c.name.trim() || 'Без названия') + (c.published ? ' ✓' : '');
+      b.addEventListener('click', () => { data.activeId = c.id; save(); renderClients(); renderEditor(); setPubStatus(''); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderEditor(){
+    const c = active();
+    $('#editorPanel').hidden = !c;
+    if (!c) return;
+    $('#cafeName').value = c.name;
+    $('#cafeTag').value = c.tag;
+    $('#accent').value = c.accent;
+    $('#slugInput').value = c.slug || slugify(c.name);
+    $('#qrUrl').value = c.qrUrl || '';
+    const box = $('#items');
+    box.innerHTML = '';
+    (c.items && c.items.length ? c.items : [{}, {}, {}, {}]).forEach(makeRow);
+    renderPreview();
+  }
+
+  function renderPreview(){
+    const c = active();
+    if (!c) return;
+    $('#pvName').textContent = c.name.trim() || 'Название заведения';
+    $('#pvTag').textContent = c.tag;
+    $('#menuFrame').style.setProperty('--accent', c.accent);
+    $('#menuList').innerHTML = buildMenuHtml(readItems(false));
+    drawQrPreview();
+  }
+
+  function drawQrPreview(){
+    const c = active();
+    if (!c) return;
+    const url = (c.qrUrl || '').trim();
+    const canvas = $('#qrCanvas'), hint = $('#qrHint');
+    if (!url) {
+      canvas.style.display = 'none';
+      hint.textContent = 'Опубликуй меню — ссылка подставится сюда автоматически.';
+      return null;
+    }
     try {
-      localStorage.setItem(KEY, JSON.stringify({
-        name: $('#cafeName').value,
-        tag: $('#cafeTag').value,
-        accent: $('#accent').value,
-        qrUrl: $('#qrUrl').value,
-        items: readItems(true)
-      }));
-    } catch (e) { /* localStorage может быть недоступен — не критично */ }
+      const qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      const n = qr.getModuleCount(), scale = 6, quiet = 4, px = (n + quiet * 2) * scale;
+      canvas.width = canvas.height = px;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, px, px);
+      ctx.fillStyle = '#2a1c10';
+      for (let r = 0; r < n; r++)
+        for (let col = 0; col < n; col++)
+          if (qr.isDark(r, col)) ctx.fillRect((quiet + col) * scale, (quiet + r) * scale, scale, scale);
+      canvas.style.display = 'block';
+      hint.textContent = 'QR готов. Скачай PNG и размещай на столах или у входа.';
+      return canvas;
+    } catch (e) {
+      canvas.style.display = 'none';
+      hint.textContent = 'Ссылка выглядит неполной — проверь её.';
+      return null;
+    }
   }
-  function load(){
-    let d = null;
-    try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (!d) return false;
-    $('#cafeName').value = d.name || '';
-    $('#cafeTag').value = d.tag || '';
-    $('#accent').value = d.accent || '#a85a26';
-    $('#qrUrl').value = d.qrUrl || '';
-    (d.items && d.items.length ? d.items : [{}]).forEach(makeRow);
-    return true;
+
+  function setPubStatus(msg, ok){
+    const el = $('#pubStatus');
+    el.innerHTML = msg || '';
+    el.className = 'status' + (ok === true ? ' ok' : ok === false ? ' err' : '');
+  }
+  function setGhStatus(msg, ok){
+    const el = $('#ghStatus');
+    el.innerHTML = msg || '';
+    el.className = 'status' + (ok === true ? ' ok' : ok === false ? ' err' : '');
+  }
+
+  /* ---- downloads ---- */
+  function download(filename, blob){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  /* ---- github ---- */
+  const ghHeaders = () => ({ 'Authorization': 'Bearer ' + gh.token, 'Accept': 'application/vnd.github+json' });
+
+  async function checkToken(){
+    if (!gh.token) { setGhStatus('Введи токен.', false); return; }
+    setGhStatus('Проверяю…');
+    try {
+      const r = await fetch('https://api.github.com/user', { headers: ghHeaders() });
+      if (!r.ok) throw new Error(r.status === 401 ? 'Токен не подошёл (401). Проверь срок действия и scopes.' : 'HTTP ' + r.status);
+      const j = await r.json();
+      setGhStatus('Токен подходит: аккаунт ' + j.login + '. Публиковать в ' + gh.owner + '/' + gh.repo + '.', true);
+    } catch (e) {
+      setGhStatus('Ошибка: ' + e.message, false);
+    }
+  }
+
+  function saveGhSettings(){
+    gh.token = $('#ghToken').value.trim();
+    gh.owner = $('#ghOwner').value.trim() || 'DEKOST';
+    gh.repo = $('#ghRepo').value.trim() || 'menus';
+    saveGh();
+    checkToken();
+  }
+
+  async function publish(){
+    const c = active();
+    if (!c) return;
+    if (!gh.token) { setGhStatus('Сначала введи токен GitHub и нажми «Сохранить настройки».', false); return; }
+    if (!c.name.trim()) { setPubStatus('Укажи название заведения.', false); return; }
+    const slug = $('#slugInput').value.trim() || slugify(c.name);
+    if (!slug) { setPubStatus('Не удалось сделать адрес — задай его вручную (латиница, через дефис).', false); return; }
+    c.slug = slug;
+    const html = buildExportHtml(c);
+    setPubStatus('Публикую…');
+    try {
+      const base = 'https://api.github.com/repos/' + gh.owner + '/' + gh.repo + '/contents/' + slug + '/index.html';
+      let sha;
+      const g = await fetch(base + '?ref=main', { headers: ghHeaders() });
+      if (g.ok) { const j = await g.json(); sha = j.sha; }
+      const body = { message: 'Меню: ' + (c.name.trim() || slug), content: b64utf8(html), branch: 'main' };
+      if (sha) body.sha = sha;
+      const p = await fetch(base, {
+        method: 'PUT',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()),
+        body: JSON.stringify(body)
+      });
+      if (!p.ok) { const e = await p.json().catch(() => ({})); throw new Error(e.message || ('HTTP ' + p.status)); }
+      const url = 'https://' + gh.owner.toLowerCase() + '.github.io/' + gh.repo + '/' + slug + '/';
+      c.published = { url, at: Date.now() };
+      if (!($('#qrUrl').value || '').trim()) { $('#qrUrl').value = url; c.qrUrl = url; }
+      save();
+      renderClients();
+      renderPreview();
+      setPubStatus('Опубликовано: <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a> ↗ QR подставлен.', true);
+    } catch (e) {
+      setPubStatus('Ошибка публикации: ' + e.message, false);
+    }
   }
 
   /* ---- wiring ---- */
   const debounce = (fn, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
-  const scheduleRender = debounce(() => { render(); renderQrPreview(); }, 120);
-  const scheduleSave = debounce(save, 400);
-  const scheduleQr = debounce(drawQr, 300);
+
+  function syncFromForm(){
+    const c = active();
+    if (!c) return;
+    c.name = $('#cafeName').value;
+    c.tag = $('#cafeTag').value;
+    c.accent = $('#accent').value;
+    c.slug = $('#slugInput').value;
+    c.qrUrl = $('#qrUrl').value;
+    c.items = readItems(true);
+  }
 
   $('#form').addEventListener('input', e => {
-    scheduleRender(); scheduleSave();
-    if (e.target.id === 'qrUrl') scheduleQr();
+    syncFromForm();
+    debounce(() => { save(); renderClients(); renderPreview(); }, 150)();
+    if (e.target.id === 'qrUrl') debounce(drawQrPreview, 300)();
   });
   $('#items').addEventListener('click', e => {
     if (e.target.classList.contains('i-del')) {
       e.target.closest('.item-row').remove();
-      render(); save();
+      syncFromForm(); save(); renderPreview();
     }
   });
-  $('#addItem').addEventListener('click', () => { makeRow({}); render(); save(); });
-  $('#dlHtml').addEventListener('click', exportHtml);
-  $('#dlQr').addEventListener('click', exportQr);
+  $('#addItem').addEventListener('click', () => { makeRow({}); syncFromForm(); save(); renderPreview(); });
 
-  if (!load()) { for (let i = 0; i < 4; i++) makeRow({}); }
-  render(); renderQrPreview(); drawQr();
+  $('#newClient').addEventListener('click', () => {
+    const c = { id: uid(), name: '', tag: '', accent: '#a85a26', slug: '', items: [{}, {}, {}, {}], qrUrl: '', published: null };
+    data.clients.push(c);
+    data.activeId = c.id;
+    save();
+    renderClients();
+    renderEditor();
+    setPubStatus('');
+    $('#cafeName').focus();
+  });
+
+  $('#delClient').addEventListener('click', () => {
+    const c = active();
+    if (!c) return;
+    if (!confirm('Удалить клиента «' + (c.name.trim() || 'Без названия') + '»? Данные меню стираются из браузера.')) return;
+    data.clients = data.clients.filter(x => x.id !== c.id);
+    data.activeId = data.clients.length ? data.clients[data.clients.length - 1].id : null;
+    save();
+    renderClients();
+    renderEditor();
+  });
+
+  $('#dlHtml').addEventListener('click', () => {
+    const c = active();
+    if (!c) return;
+    syncFromForm();
+    download((c.slug || 'menu') + '.html', new Blob([buildExportHtml(c)], { type: 'text/html;charset=utf-8' }));
+  });
+  $('#dlQr').addEventListener('click', () => {
+    const canvas = drawQrPreview();
+    if (!canvas) { setPubStatus('Нет ссылки для QR — опубликуй меню или вставь ссылку.', false); return; }
+    canvas.toBlob(b => { if (b) download('qr.png', b); }, 'image/png');
+  });
+
+  $('#publishBtn').addEventListener('click', publish);
+  $('#ghSave').addEventListener('click', saveGhSettings);
+  $('#ghCheck').addEventListener('click', checkToken);
+
+  /* ---- init ---- */
+  loadAll();
+  $('#ghToken').value = gh.token;
+  $('#ghOwner').value = gh.owner;
+  $('#ghRepo').value = gh.repo;
+  renderClients();
+  renderEditor();
+  if (gh.token) checkToken();
 })();
 </script>
 </body>
