@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Штрих — барбершоп</title>
+<style>
+:root{
+  --bg:#151a20;   --bg:oklch(0.22 0.02 245);
+  --ink:#f2ede3;  --ink:oklch(0.94 0.02 85);
+  --muted:#a79e90;--muted:oklch(0.7 0.02 80);
+  --accent:#d4a95c;--accent:oklch(0.78 0.11 80);
+  --line:oklch(0.34 0.02 245);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+.page{max-width:520px;margin-inline:auto;padding:32px 20px 48px}
+header{text-align:center;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.brand{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.01em}
+.tagline{color:var(--muted);font-size:14px;margin-top:6px}
+.banner{display:block;margin:18px auto 6px;color:var(--accent)}
+.updated{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+section.menu-group{margin-bottom:30px}
+.menu-group h2{font-family:var(--serif);font-size:20px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:inline-flex;align-items:center;gap:8px}
+.ico{width:20px;height:20px;color:var(--accent);flex:none}
+.item-wrap{display:block;padding:9px 0}
+.item-wrap + .item-wrap{border-top:1px dashed var(--line)}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font-weight:600}
+.dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.price{font-weight:700;color:var(--accent);white-space:nowrap}
+.desc{font-size:13px;color:var(--muted);margin-top:2px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.contacts{margin-top:40px;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.contacts h2{font-family:var(--serif);font-size:18px;margin-bottom:10px;color:var(--accent)}
+.contacts p{margin:5px 0;font-size:14px}
+.contacts a{color:var(--accent);font-weight:600;text-decoration:none}
+.contacts a:hover{text-decoration:underline}
+.contacts .c-note{color:var(--muted);font-size:13px}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">Штрих</div>
+    <div class="tagline">Мужские стрижки · королевское бритьё · запись без предоплаты</div>
+    <svg class="banner" viewBox="0 0 200 88" width="190" height="84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="72" cy="64" r="12"/>
+      <circle cx="128" cy="64" r="12"/>
+      <path d="M80 54 148 12"/>
+      <path d="M120 54 52 12"/>
+      <circle cx="100" cy="36" r="3.5"/>
+    </svg>
+    <span class="updated">Меню от 17 декабря 2026 · цены в рублях</span>
+  </header>
+
+  <section class="menu-group">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="17.5" r="2.8"/><circle cx="17" cy="17.5" r="2.8"/><path d="M9 15.3 19 4.5M15 15.3 5 4.5"/></svg>Стрижки</h2>
+    <div class="item-wrap"><div class="row"><span class="name">Мужская стрижка</span><span class="dots"></span><span class="price">1200 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Машинкой под одну насадку</span><span class="dots"></span><span class="price">700 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Детская стрижка (до 12 лет)</span><span class="dots"></span><span class="price">800 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Стрижка бороды и усов</span><span class="dots"></span><span class="price">600 ₽</span></div></div>
+  </section>
+
+  <section class="menu-group">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16v3.5H4z"/><path d="M6.5 11v5.5M10 11v7.5M13.5 11v5.5M17 11v7.5"/></svg>Бритьё и уход</h2>
+    <div class="item-wrap"><div class="row"><span class="name">Королевское бритьё</span><span class="dots"></span><span class="price">900 ₽</span></div><div class="desc">Горячее полотенце, опасная бритва, крем</div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Горячее полотенце</span><span class="dots"></span><span class="price">300 ₽</span></div></div>
+    <div class="item-wrap"><div class="row"><span class="name">Камуфляж седины</span><span class="dots"></span><span class="price">800 ₽</span></div></div>
+  </section>
+
+  <p class="note">Не нашли нужную услугу? Напишите — подберём время и мастера.</p>
+
+  <section class="contacts">
+    <h2>Запись</h2>
+    <p><a href="tel:+79001234567">+7 (900) 123-45-67</a></p>
+    <p>Telegram: <a href="https://t.me/shtrih_barber">@shtrih_barber</a></p>
+    <p class="c-note">Ежедневно 10:00–22:00 · запись без предоплаты</p>
+  </section>
+
+  <footer>
+    Демо-меню, сделано сервисом <a href="index.html">«Живое меню»</a>
+  </footer>
+</div>
+</body>
+</html>

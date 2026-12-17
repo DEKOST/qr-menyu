@@ -131,7 +131,7 @@ footer{border-top:1px solid var(--line);padding-block:var(--s8);color:var(--mute
 
 /* demo switcher */
 .demo{max-width:560px;margin-inline:auto}
-.demo-switch{display:flex;gap:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;width:fit-content;margin:0 auto var(--s6)}
+.demo-switch{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;width:fit-content;margin:0 auto var(--s6)}
 .seg{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:40px;transition:background .15s ease-out,color .15s ease-out}
 .seg.is-active{background:var(--grad);color:var(--on-accent)}
 .demo-frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-2);box-shadow:0 24px 48px -20px oklch(0.05 0.02 50 / .7)}
@@ -184,6 +184,7 @@ body.js .reveal.in{opacity:1;transform:none}
         <div class="demo-switch" role="group" aria-label="Выбор примера меню">
           <button type="button" class="seg is-active" aria-pressed="true" data-demo="prime-demo.html">☕ Кофейня</button>
           <button type="button" class="seg" aria-pressed="false" data-demo="prime-demo-pizza.html">🍕 Пиццерия</button>
+          <button type="button" class="seg" aria-pressed="false" data-demo="prime-demo-barber.html">✂️ Барбершоп</button>
         </div>
         <div class="demo-frame">
           <iframe id="demoFrame" src="prime-demo.html" title="Пример живого меню"></iframe>
